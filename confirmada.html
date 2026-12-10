@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Cuenta confirmada · Serie gym</title>
+<style>
+:root{color-scheme:dark;font:100%/1.65 system-ui,-apple-system,sans-serif;background:#080809;color:#f7f5f4;--coral:#ff987c;--muted:#c9c4c1}
+*{box-sizing:border-box} body{margin:0} header,main,footer{max-width:36rem;margin:auto;padding:1.35rem}
+header{padding-top:2.5rem} .marca{font-size:1.25rem;font-weight:800}.marca span{color:var(--coral)}
+h1{line-height:1.15;font-size:clamp(1.9rem,7vw,2.6rem);margin:.65em 0 .25em}
+p{margin:.55rem 0 1rem} a{color:var(--coral)}a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+section{padding:1.25rem;margin:0 0 1rem;background:#141417;border:1px solid #343438;border-radius:1rem}
+.icono{font-size:2.6rem;line-height:1}
+.button{display:inline-block;padding:.75rem 1.1rem;background:#ff987c;color:#171015;font-weight:750;border-radius:.65rem;text-decoration:none}
+small,.muted{color:var(--muted)} small{font-size:.875rem}
+</style>
+</head>
+<body>
+<header><div class="marca">Serie<span>.</span> gym</div></header>
+<main>
+<section>
+<div class="icono" id="icono" aria-hidden="true">✓</div>
+<h1 id="titulo">Cuenta confirmada</h1>
+<p id="texto">Tu correo está verificado. Vuelve a Serie e inicia sesión con tu correo y contraseña.</p>
+<p><a class="button" id="abrir" href="serie://">Abrir Serie</a></p>
+<p class="muted" id="nota">Si has abierto este enlace en el ordenador, abre Serie en tu móvil.</p>
+</section>
+</main>
+<footer><small><a href="./" id="soporte">Soporte</a></small></footer>
+<script>
+(function () {
+  var t = {
+    es: {
+      ok: ["Cuenta confirmada", "Tu correo está verificado. Vuelve a Serie e inicia sesión con tu correo y contraseña."],
+      bad: ["El enlace no es válido", "Puede que haya caducado o que ya lo hayas usado. Si tu cuenta ya estaba confirmada, inicia sesión en Serie. Si no, regístrate de nuevo para recibir otro correo."],
+      open: "Abrir Serie", note: "Si has abierto este enlace en el ordenador, abre Serie en tu móvil.", help: "Soporte"
+    },
+    en: {
+      ok: ["Account confirmed", "Your email is verified. Go back to Serie and sign in with your email and password."],
+      bad: ["This link is not valid", "It may have expired or already been used. If your account was already confirmed, sign in to Serie. If not, sign up again to get a new email."],
+      open: "Open Serie", note: "If you opened this link on a computer, open Serie on your phone.", help: "Support"
+    },
+    fr: {
+      ok: ["Compte confirmé", "Ton e-mail est vérifié. Reviens dans Serie et connecte-toi avec ton e-mail et ton mot de passe."],
+      bad: ["Ce lien n’est pas valide", "Il a peut-être expiré ou déjà été utilisé. Si ton compte était déjà confirmé, connecte-toi dans Serie. Sinon, inscris-toi à nouveau pour recevoir un nouvel e-mail."],
+      open: "Ouvrir Serie", note: "Si tu as ouvert ce lien sur un ordinateur, ouvre Serie sur ton téléphone.", help: "Assistance"
+    }
+  };
+  var lang = (navigator.language || "es").slice(0, 2).toLowerCase();
+  if (!t[lang]) lang = "es";
+  var s = t[lang];
+  // Supabase devuelve el resultado en el fragmento (#...). Solo se mira si hay error;
+  // nada se guarda ni se envía, y se borra de la barra de direcciones.
+  var hash = new URLSearchParams(location.hash.slice(1));
+  var query = new URLSearchParams(location.search);
+  var failed = hash.has("error") || hash.has("error_code") || query.has("error");
+  if (location.hash || location.search) history.replaceState(null, "", location.pathname);
+  var m = failed ? s.bad : s.ok;
+  document.documentElement.lang = lang;
+  document.title = m[0] + " · Serie gym";
+  document.getElementById("icono").textContent = failed ? "!" : "✓";
+  document.getElementById("titulo").textContent = m[0];
+  document.getElementById("texto").textContent = m[1];
+  document.getElementById("abrir").textContent = s.open;
+  document.getElementById("nota").textContent = s.note;
+  document.getElementById("soporte").textContent = s.help;
+})();
+</script>
+</body>
+</html>
