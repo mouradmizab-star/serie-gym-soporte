@@ -34,16 +34,22 @@ small,.muted{color:var(--muted)} small{font-size:.875rem}
 (function () {
   var t = {
     es: {
+      recovery: ["Usa el código del correo", "Para cambiar la contraseña, vuelve a Serie e introduce el código de 6 dígitos que viene en el mismo correo."],
+      email: ["Correo actualizado", "Tu nuevo correo está verificado. Vuelve a Serie para seguir."],
       ok: ["Cuenta confirmada", "Tu correo está verificado. Vuelve a Serie e inicia sesión con tu correo y contraseña."],
       bad: ["El enlace no es válido", "Puede que haya caducado o que ya lo hayas usado. Si tu cuenta ya estaba confirmada, inicia sesión en Serie. Si no, regístrate de nuevo para recibir otro correo."],
       open: "Abrir Serie", note: "Si has abierto este enlace en el ordenador, abre Serie en tu móvil.", help: "Soporte"
     },
     en: {
+      recovery: ["Use the code in the email", "To change your password, go back to Serie and enter the 6-digit code from the same email."],
+      email: ["Email updated", "Your new email is verified. Go back to Serie to continue."],
       ok: ["Account confirmed", "Your email is verified. Go back to Serie and sign in with your email and password."],
       bad: ["This link is not valid", "It may have expired or already been used. If your account was already confirmed, sign in to Serie. If not, sign up again to get a new email."],
       open: "Open Serie", note: "If you opened this link on a computer, open Serie on your phone.", help: "Support"
     },
     fr: {
+      recovery: ["Utilise le code de l’e-mail", "Pour changer ton mot de passe, reviens dans Serie et saisis le code à 6 chiffres du même e-mail."],
+      email: ["E-mail mis à jour", "Ton nouvel e-mail est vérifié. Reviens dans Serie pour continuer."],
       ok: ["Compte confirmé", "Ton e-mail est vérifié. Reviens dans Serie et connecte-toi avec ton e-mail et ton mot de passe."],
       bad: ["Ce lien n’est pas valide", "Il a peut-être expiré ou déjà été utilisé. Si ton compte était déjà confirmé, connecte-toi dans Serie. Sinon, inscris-toi à nouveau pour recevoir un nouvel e-mail."],
       open: "Ouvrir Serie", note: "Si tu as ouvert ce lien sur un ordinateur, ouvre Serie sur ton téléphone.", help: "Assistance"
@@ -58,10 +64,11 @@ small,.muted{color:var(--muted)} small{font-size:.875rem}
   var query = new URLSearchParams(location.search);
   var failed = hash.has("error") || hash.has("error_code") || query.has("error");
   if (location.hash || location.search) history.replaceState(null, "", location.pathname);
-  var m = failed ? s.bad : s.ok;
+  var type = hash.get("type") || query.get("type");
+  var m = failed ? s.bad : type === "recovery" ? s.recovery : type === "email_change" ? s.email : s.ok;
   document.documentElement.lang = lang;
   document.title = m[0] + " · Serie gym";
-  document.getElementById("icono").textContent = failed ? "!" : "✓";
+  document.getElementById("icono").textContent = failed ? "!" : type === "recovery" ? "#" : "✓";
   document.getElementById("titulo").textContent = m[0];
   document.getElementById("texto").textContent = m[1];
   document.getElementById("abrir").textContent = s.open;
